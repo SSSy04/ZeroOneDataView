@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(30, 64, 175, 0.35), transparent 32%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.18), transparent 28%),
+    linear-gradient(135deg, #050b17 0%, #07111f 42%, #090f1c 100%);
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.12), transparent 22%),
+    linear-gradient(180deg, #040812 0%, #07111f 48%, #030712 100%);
+  color: #e2f3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+}
+
+.screen-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.18), transparent 30%),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.15), rgba(2, 6, 23, 0.85));
+}
+
+.screen-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: left top;
+}
+
+.screen-shell {
+  width: 100%;
+  height: 100%;
+  padding: 28px 32px 30px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.08), transparent 32%),
+    linear-gradient(180deg, rgba(6, 11, 26, 0.58), rgba(3, 7, 18, 0.92));
+}
+
+.panel-card {
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(6, 14, 32, 0.92), rgba(2, 8, 18, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(14, 165, 233, 0.08) inset,
+    0 18px 40px rgba(0, 0, 0, 0.34),
+    0 0 28px rgba(34, 211, 238, 0.06);
+  overflow: hidden;
+}
+
+.panel-card:hover {
+  border-color: rgba(103, 232, 249, 0.42);
+}
+
+.panel-card__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 10px;
+}
+
+.panel-card__body {
+  min-height: 0;
+  padding: 0 18px 18px;
+}
+
+.chart-box {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.tech-title {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.neon-chip {
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  background: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.08);
+}
+
+.metric-card {
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  background:
+    linear-gradient(180deg, rgba(12, 23, 44, 0.92), rgba(5, 12, 24, 0.96));
+}
+
+.metric-card__value {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.24);
+}
+
+.loading-block {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(10px);
+}
+
+.loading-block__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(8, 16, 32, 0.92);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.loading-block__orb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22d3ee, #60a5fa);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.9);
+  animation: orb-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(0.82);
+    opacity: 0.66;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
